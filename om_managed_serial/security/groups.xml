@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_managed_serial_admin" model="res.groups">
+        <field name="name">Managed Serial Administrator</field>
+        <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="comment">Can enable Managed Serial on a product, remove it, reconcile the counter and correct serial numbers.</field>
+    </record>
+    <record id="group_serial_recount" model="res.groups">
+        <field name="name">Serial Recount</field>
+        <field name="comment">Transition only: can remove units of a managed product that have no serial number from an internal location to an inventory adjustment location. Empty by default; take it away from everyone when the transition is over.</field>
+    </record>
+</odoo>

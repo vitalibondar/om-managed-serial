@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_om_serial_counter_user,om.managed.serial.counter user,model_om_managed_serial_counter,stock.group_stock_user,1,0,0,0
+access_om_serial_request_admin,om.managed.serial.request admin,model_om_managed_serial_request,group_managed_serial_admin,1,0,0,0
+access_om_serial_state_admin,om.managed.serial.state admin,model_om_managed_serial_state,group_managed_serial_admin,1,0,0,0
+access_om_serial_retired_admin,om.managed.serial.retired admin,model_om_managed_serial_retired,group_managed_serial_admin,1,0,0,0
+access_om_serial_reason_admin,om.managed.serial.reason admin,model_om_managed_serial_reason,group_managed_serial_admin,1,1,1,1

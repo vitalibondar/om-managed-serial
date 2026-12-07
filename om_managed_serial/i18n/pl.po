@@ -1,0 +1,1047 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* om_managed_serial
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 02:18+0000\n"
+"PO-Revision-Date: 2026-12-03 02:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"%(name)s is not a valid number for %(product)s. Valid numbers look like "
+"%(sample)s."
+msgstr ""
+"%(name)s nie jest poprawnym numerem dla produktu %(product)s. Poprawny numer"
+" wygląda tak: %(sample)s."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"A product cannot be created as managed. Create it first, then press \"Enable"
+" Managed Serial\"."
+msgstr ""
+"Nie można utworzyć produktu od razu z numeracją zarządzaną. Najpierw utwórz "
+"produkt, potem kliknij „Włącz numerację zarządzaną”."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "A request key is required to issue serial numbers."
+msgstr "Do wydania numerów seryjnych potrzebny jest klucz żądania."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "A retired name cannot be changed."
+msgstr "Wycofanego numeru nie można zmienić."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "A retired name cannot be deleted."
+msgstr "Wycofanego numeru nie można usunąć."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"A serial counter cannot be deleted: its prefix and numbers stay reserved."
+msgstr ""
+"Licznika numerów nie można usunąć: jego prefiks i numery pozostają "
+"zarezerwowane."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"A serial counter cannot be edited. Use \"Reconcile Counter\" on the product."
+msgstr ""
+"Licznika numerów nie można edytować. Użyj przycisku „Uzgodnij licznik” na "
+"produkcie."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__action
+msgid "Action"
+msgstr "Akcja"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "An issue request cannot be changed."
+msgstr "Żądania wydania numerów nie można zmienić."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "An issue request cannot be deleted."
+msgstr "Żądania wydania numerów nie można usunąć."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Another record with number %s exists for this product. Correct one of them "
+"first."
+msgstr ""
+"Dla tego produktu istnieje inny rekord z numerem %s. Najpierw popraw jeden z"
+" nich."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_reason_form
+msgid "Apply"
+msgstr "Zastosuj"
+
+#. module: om_managed_serial
+#: model:res.groups,comment:om_managed_serial.group_managed_serial_admin
+msgid ""
+"Can enable Managed Serial on a product, remove it, reconcile the counter and"
+" correct serial numbers."
+msgstr ""
+"Może włączyć numerację zarządzaną na produkcie, wyłączyć ją, uzgodnić "
+"licznik i poprawiać numery seryjne."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_reason_form
+msgid "Cancel"
+msgstr "Anuluj"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__confirm_jump
+msgid "Confirm the jump"
+msgstr "Potwierdź przeskok"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+#: model:ir.model.fields.selection,name:om_managed_serial.selection__om_managed_serial_reason__action__correct
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_production_lot_form_managed_serial
+msgid "Correct Serial"
+msgstr "Popraw numer seryjny"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__create_uid
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__create_uid
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__create_uid
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__create_uid
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_state__create_uid
+msgid "Created by"
+msgstr "Utworzone przez"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__create_date
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__create_date
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__create_date
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__create_date
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_state__create_date
+msgid "Created on"
+msgstr "Data utworzenia"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__display_name
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__display_name
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__display_name
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__display_name
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_state__display_name
+msgid "Display Name"
+msgstr "Nazwa wyświetlana"
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_normal_form_view_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_template_form_view_managed_serial
+msgid "Enable Managed Serial"
+msgstr "Włącz numerację zarządzaną"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__id
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__id
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__id
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__id
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_state__id
+msgid "ID"
+msgstr "ID"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_stock_move_line__om_settled_by_id
+msgid "Incoming line that brought this managed serial back into stock."
+msgstr "Pozycja przyjęcia, którą ten numer wrócił na stan."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Internal reference %(code)s is also used by another product (%(other)s). "
+"Make it unique first."
+msgstr ""
+"Odnośnik wewnętrzny %(code)s ma też inny produkt (%(other)s). Najpierw ustaw"
+" unikalny odnośnik."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Internal reference %s is reserved as the serial prefix of another product."
+msgstr ""
+"Odnośnik wewnętrzny %s jest zarezerwowany jako prefiks numerów innego "
+"produktu."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_product_product__managed_serial_prefix
+msgid ""
+"Internal reference at the moment the product became managed. Reserved for "
+"this product for good."
+msgstr ""
+"Odnośnik wewnętrzny z chwili włączenia numeracji zarządzanej. Zarezerwowany "
+"dla tego produktu na stałe."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_stock_lot__om_request_id
+msgid "Issue Request"
+msgstr "Żądanie wydania"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "Issue requests are recorded by Odoo only."
+msgstr "Żądania wydania numerów zapisuje wyłącznie Odoo."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__key
+msgid "Key"
+msgstr "Klucz"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__last_number
+#: model:ir.model.fields,field_description:om_managed_serial.field_product_product__managed_serial_last_number
+msgid "Last Issued Number"
+msgstr "Ostatni wydany numer"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__write_uid
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__write_uid
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__write_uid
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__write_uid
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_state__write_uid
+msgid "Last Updated by"
+msgstr "Ostatnio aktualizowane przez"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__write_date
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__write_date
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__write_date
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__write_date
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_state__write_date
+msgid "Last Updated on"
+msgstr "Data ostatniej aktualizacji"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_reason__new_value
+msgid ""
+"Leave 0 to only re-read the existing numbers. Use a higher value when labels"
+" are already printed but not yet in Odoo."
+msgstr ""
+"Zostaw 0, aby tylko ponownie odczytać istniejące numery. Wpisz wyższą "
+"wartość, gdy etykiety są już wydrukowane, a numerów nie ma jeszcze w Odoo."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__lot_id
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__lot_id
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_state__lot_id
+msgid "Lot"
+msgstr "Partia"
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Partia/Numer seryjny"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Made shared between companies by %(user)s (was %(company)s). Reason: "
+"%(reason)s."
+msgstr ""
+"Udostępniono wszystkim firmom przez: %(user)s (wcześniej: %(company)s). "
+"Powód: %(reason)s."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__managed
+msgid "Managed"
+msgstr "Zarządzany"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_stock_lot__om_number
+msgid "Managed Number"
+msgstr "Numer zarządzany"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_stock_lot__om_product_managed
+msgid "Managed Product"
+msgstr "Produkt z numeracją zarządzaną"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_product_product__managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_product_template__managed_serial
+msgid "Managed Serial"
+msgstr "Numeracja zarządzana"
+
+#. module: om_managed_serial
+#: model:res.groups,name:om_managed_serial.group_managed_serial_admin
+msgid "Managed Serial Administrator"
+msgstr "Administrator numeracji zarządzanej"
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_om_managed_serial_counter
+msgid "Managed Serial Counter"
+msgstr "Licznik numeracji zarządzanej"
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_om_managed_serial_request
+msgid "Managed Serial Issue Request"
+msgstr "Żądanie wydania numerów zarządzanych"
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_om_managed_serial_state
+msgid "Managed Serial Stock State"
+msgstr "Stan numeru zarządzanego"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Managed Serial enabled by %(user)s. Prefix %(prefix)s, counter starts at "
+"%(start)s."
+msgstr ""
+"Numerację zarządzaną włączył(a) %(user)s. Prefiks %(prefix)s, licznik "
+"zaczyna od %(start)s."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Managed Serial is switched with the buttons \"Enable Managed Serial\" and "
+"\"Remove from Management\" on the product, by the administrator."
+msgstr ""
+"Numerację zarządzaną włącza i wyłącza administrator przyciskami „Włącz "
+"numerację zarządzaną” i „Wyłącz numerację zarządzaną” na produkcie."
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_om_managed_serial_reason
+msgid "Managed Serial: Administrator Action"
+msgstr "Numeracja zarządzana: akcja administratora"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__name
+msgid "Name"
+msgstr "Nazwa"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_reason__confirm_jump
+msgid ""
+"Needed when the counter rises by more than 1000 numbers. The counter never "
+"goes back."
+msgstr ""
+"Wymagane, gdy licznik rośnie o więcej niż 1000 numerów. Licznika nie da się "
+"cofnąć."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__new_name
+msgid "New Serial Number"
+msgstr "Nowy numer seryjny"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Number %s was withdrawn by an earlier correction and cannot be used again."
+msgstr ""
+"Numer %s został wycofany wcześniejszą poprawką i nie można go użyć ponownie."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_counter__managed
+#: model:ir.model.fields,help:om_managed_serial.field_product_product__managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_stock_lot__om_product_managed
+msgid ""
+"Odoo issues serial numbers '<internal reference>-NNN' for this product and "
+"accepts no other new number."
+msgstr ""
+"Odoo samo wydaje numery seryjne „<odnośnik wewnętrzny>-NNN” dla tego "
+"produktu i nie przyjmuje innych nowych numerów."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_normal_form_view_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_template_form_view_managed_serial
+msgid ""
+"Odoo will issue the serial numbers of this product itself and accept no "
+"other new number. Continue?"
+msgstr ""
+"Odoo będzie samo wydawać numery seryjne tego produktu i nie przyjmie innych "
+"nowych numerów. Kontynuować?"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"Only a Managed Serial Administrator can do this. Ask your administrator."
+msgstr ""
+"To może zrobić tylko administrator numeracji zarządzanej. Zwróć się do "
+"administratora."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__ordinal
+msgid "Ordinal"
+msgstr "Numer kolejny"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__origin
+msgid "Origin"
+msgstr "Źródło"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__prefix
+msgid "Prefix"
+msgstr "Prefiks"
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_product_template
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__product_id
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__product_id
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__product_id
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__product_id
+msgid "Product"
+msgstr "Produkt"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Product %(product)s has serial numbers that must be fixed by a person first:\n"
+"%(names)s"
+msgstr ""
+"Produkt %(product)s ma numery seryjne, które najpierw musi poprawić człowiek:\n"
+"%(names)s"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_move_line.py:0
+msgid ""
+"Product %(product)s is managed and number %(name)s does not exist for it. "
+"Press \"Generate Serials/Lots\", the system will issue the number."
+msgstr ""
+"Produkt %(product)s ma numerację zarządzaną, a numer %(name)s dla niego nie "
+"istnieje. Kliknij „Generuj numery serii/partii”, system sam wyda numer."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_move.py:0
+msgid ""
+"Product %(product)s is managed and these numbers do not exist for it:\n"
+"%(names)s\n"
+"Use \"Generate Serials/Lots\", the system will issue the numbers."
+msgstr ""
+"Produkt %(product)s ma numerację zarządzaną, a te numery dla niego nie istnieją:\n"
+"%(names)s\n"
+"Kliknij „Generuj numery serii/partii”, system sam wyda numery."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_move_line.py:0
+msgid ""
+"Product %(product)s is managed: one serial number is exactly one unit. "
+"Number %(name)s has quantity %(qty)s. Split it into lines of 1."
+msgstr ""
+"Produkt %(product)s ma numerację zarządzaną: jeden numer seryjny to "
+"dokładnie jedna sztuka. Numer %(name)s ma ilość %(qty)s. Rozdziel go na "
+"pozycje po 1."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Product %(product)s was managed with prefix %(prefix)s. Set its internal "
+"reference back to %(prefix)s first."
+msgstr ""
+"Produkt %(product)s miał numerację zarządzaną z prefiksem %(prefix)s. "
+"Najpierw przywróć odnośnik wewnętrzny %(prefix)s."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"Product %(product)s: number %(name)s already exists but the counter does not"
+" know it. No number was issued. Ask the administrator to reconcile the "
+"counter."
+msgstr ""
+"Produkt %(product)s: numer %(name)s już istnieje, ale licznik o nim nie wie."
+" Nie wydano żadnego numeru. Poproś administratora o uzgodnienie licznika."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "Product %(product)s: the counter is at %(last)s and cannot be lowered."
+msgstr ""
+"Produkt %(product)s: licznik ma wartość %(last)s i nie można go zmniejszyć."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"Product %(product)s: the counter is at %(last)s and would jump to %(new)s. "
+"The counter never goes back; %(left)s numbers would be left. If this is "
+"right, tick \"Confirm the jump\" and apply again."
+msgstr ""
+"Produkt %(product)s: licznik ma wartość %(last)s i przeskoczyłby do %(new)s."
+" Licznika nie da się cofnąć; zostałoby %(left)s numerów. Jeśli tak ma być, "
+"zaznacz „Potwierdź przeskok” i zastosuj ponownie."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"Product %(product)s: the serial counter is at %(last)s and the limit is "
+"%(limit)s. No number was issued. Contact the administrator."
+msgstr ""
+"Produkt %(product)s: licznik ma wartość %(last)s, a limit to %(limit)s. Nie "
+"wydano żadnego numeru. Zwróć się do administratora."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "Product %s belongs to one company, so its serial numbers do too."
+msgstr "Produkt %s należy do jednej firmy, więc jego numery seryjne też."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Product %s has a reserved serial prefix and cannot be deleted. Archive it "
+"instead."
+msgstr ""
+"Produkt %s ma zarezerwowany prefiks numerów i nie można go usunąć. Zamiast "
+"tego go zarchiwizuj."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/wizard/reason.py:0
+msgid "Product %s has no serial counter."
+msgstr "Produkt %s nie ma licznika numerów."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"Product %s has no serial counter. Ask the administrator to reconcile it."
+msgstr ""
+"Produkt %s nie ma licznika numerów. Poproś administratora o jego "
+"uzgodnienie."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid "Product %s is already managed."
+msgstr "Produkt %s ma już numerację zarządzaną."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Product %s is managed and has issued serial numbers: its company cannot be "
+"changed. Ask the administrator."
+msgstr ""
+"Produkt %s ma numerację zarządzaną i wydane numery: nie można zmienić jego "
+"firmy. Zwróć się do administratora."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Product %s is managed: a serial number cannot be typed or imported. Press "
+"\"Generate Serials/Lots\" in the operation, the system will issue the "
+"number."
+msgstr ""
+"Produkt %s ma numerację zarządzaną: numeru seryjnego nie można wpisać ani "
+"zaimportować. Kliknij „Generuj numery serii/partii” w operacji, system sam "
+"wyda numer."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Product %s is managed: an existing serial number cannot be moved to it."
+msgstr ""
+"Produkt %s ma numerację zarządzaną: nie można przenieść na niego "
+"istniejącego numeru seryjnego."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Product %s is managed: create its serial numbers with \"Generate "
+"Serials/Lots\" in the operation."
+msgstr ""
+"Produkt %s ma numerację zarządzaną: jego numery seryjne twórz przyciskiem "
+"„Generuj numery serii/partii” w operacji."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_move_line.py:0
+msgid ""
+"Product %s is managed: every unit needs a serial number. Press \"Generate "
+"Serials/Lots\" or pick an existing number."
+msgstr ""
+"Produkt %s ma numerację zarządzaną: każda sztuka musi mieć numer seryjny. "
+"Kliknij „Generuj numery serii/partii” albo wybierz istniejący numer."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Product %s is managed: its internal reference is the prefix of its serial "
+"numbers and cannot be changed. Ask the administrator."
+msgstr ""
+"Produkt %s ma numerację zarządzaną: jego odnośnik wewnętrzny jest prefiksem "
+"numerów seryjnych i nie można go zmienić. Zwróć się do administratora."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Product %s is managed: its tracking cannot be changed. Ask the "
+"administrator."
+msgstr ""
+"Produkt %s ma numerację zarządzaną: nie można zmienić sposobu śledzenia. "
+"Zwróć się do administratora."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_move_line.py:0
+msgid ""
+"Product %s is managed: the serial number of a done operation cannot be "
+"replaced. Ask the administrator to use \"Correct Serial\"."
+msgstr ""
+"Produkt %s ma numerację zarządzaną: w wykonanej operacji nie można podmienić"
+" numeru seryjnego. Poproś administratora o użycie „Popraw numer seryjny”."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "Product %s is not managed."
+msgstr "Produkt %s nie ma numeracji zarządzanej."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "Product %s is not managed: Odoo does not issue numbers for it."
+msgstr ""
+"Produkt %s nie ma numeracji zarządzanej: Odoo nie wydaje dla niego numerów."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "Product %s is not managed: edit the serial number as usual."
+msgstr ""
+"Produkt %s nie ma numeracji zarządzanej: numer seryjny edytuj jak zwykle."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Product %s: fill in the internal reference, without spaces at the ends, "
+"first."
+msgstr ""
+"Produkt %s: najpierw uzupełnij odnośnik wewnętrzny, bez spacji na początku i"
+" na końcu."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid "Product %s: set tracking to \"By Unique Serial Number\" first."
+msgstr ""
+"Produkt %s: najpierw ustaw śledzenie „Wg unikalnego numeru seryjnego”."
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Przesunięcia produktu (pozycja przesunięcia zasobów)"
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_product_product
+msgid "Product Variant"
+msgstr "Wariant produktu"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "Product or company not found."
+msgstr "Nie znaleziono produktu lub firmy."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__quantity
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_state__quantity
+msgid "Quantity"
+msgstr "Ilość"
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_stock_quant
+msgid "Quants"
+msgstr "Kwanty"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__new_value
+msgid "Raise Counter To"
+msgstr "Podnieś licznik do"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__reason
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__reason
+msgid "Reason"
+msgstr "Powód"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+#: model:ir.model.fields.selection,name:om_managed_serial.selection__om_managed_serial_reason__action__reconcile
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_normal_form_view_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_template_form_view_managed_serial
+msgid "Reconcile Counter"
+msgstr "Uzgodnij licznik"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+#: model:ir.model.fields.selection,name:om_managed_serial.selection__om_managed_serial_reason__action__disable
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_normal_form_view_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_template_form_view_managed_serial
+msgid "Remove from Management"
+msgstr "Wyłącz numerację zarządzaną"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Removed from Managed Serial by %(user)s. Reason: %(reason)s. Prefix "
+"%(prefix)s and the counter stay reserved."
+msgstr ""
+"Numerację zarządzaną wyłączył(a) %(user)s. Powód: %(reason)s. Prefiks "
+"%(prefix)s i licznik pozostają zarezerwowane."
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_om_managed_serial_retired
+msgid "Retired Managed Serial Name"
+msgstr "Wycofany numer zarządzany"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "Retired names are recorded by Odoo only."
+msgstr "Wycofane numery zapisuje wyłącznie Odoo."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_stock_move_line__om_settled_by_id
+msgid "Returned by"
+msgstr "Zwrócone pozycją"
+
+#. module: om_managed_serial
+#: model:ir.actions.act_window,name:om_managed_serial.action_om_managed_serial_counter
+#: model:ir.ui.menu,name:om_managed_serial.menu_om_managed_serial_counter
+msgid "Serial Counters"
+msgstr "Liczniki numerów seryjnych"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__lot_ids
+msgid "Serial Numbers"
+msgstr "Numery seryjne"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,field_description:om_managed_serial.field_product_product__managed_serial_prefix
+msgid "Serial Prefix"
+msgstr "Prefiks numerów"
+
+#. module: om_managed_serial
+#: model:res.groups,name:om_managed_serial.group_serial_recount
+msgid "Serial Recount"
+msgstr "Przeliczenie bez numerów seryjnych"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "Serial counter reconciled by %(user)s: %(old)s → %(new)s."
+msgstr "Licznik numerów uzgodnił(a) %(user)s: %(old)s → %(new)s."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "Serial counters are created by Odoo when a product becomes managed."
+msgstr ""
+"Liczniki numerów tworzy Odoo przy włączeniu numeracji zarządzanej na "
+"produkcie."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Serial number %(name)s of %(product)s cannot be deleted: numbers of managed "
+"products stay for good."
+msgstr ""
+"Numeru seryjnego %(name)s produktu %(product)s nie można usunąć: numery "
+"produktów z numeracją zarządzaną zostają na stałe."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Serial number %(name)s of %(product)s cannot be duplicated. Press \"Generate"
+" Serials/Lots\" in the operation to get a new number."
+msgstr ""
+"Numeru seryjnego %(name)s produktu %(product)s nie można powielić. Aby "
+"dostać nowy numer, kliknij „Generuj numery serii/partii” w operacji."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Serial number %(name)s of %(product)s cannot be edited. Ask the "
+"administrator to use \"Correct Serial\"."
+msgstr ""
+"Numeru seryjnego %(name)s produktu %(product)s nie można edytować. Poproś "
+"administratora o użycie „Popraw numer seryjny”."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"Serial number %(name)s of %(product)s is already in use: one number is one "
+"unit. Contact the administrator."
+msgstr ""
+"Numer seryjny %(name)s produktu %(product)s jest już używany: jeden numer to"
+" jedna sztuka. Zwróć się do administratora."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_move_line.py:0
+msgid ""
+"Serial number %(name)s of %(product)s is already in use: this receipt does "
+"not continue a confirmed move out. Contact the administrator."
+msgstr ""
+"Numer seryjny %(name)s produktu %(product)s jest już używany: to przyjęcie "
+"nie jest kontynuacją potwierdzonego wydania. Zwróć się do administratora."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"Serial number %(name)s of %(product)s is not in the source location. Pick "
+"the number that is there, or receive this one first."
+msgstr ""
+"Numeru seryjnego %(name)s produktu %(product)s nie ma w lokalizacji "
+"źródłowej. Wybierz numer, który tam jest, albo najpierw przyjmij ten numer."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_move_line.py:0
+msgid ""
+"Serial number %(name)s of %(product)s left stock in another way (scrap, "
+"count, manufacturing) and cannot be received like this. Bring it back the "
+"same way, or contact the administrator."
+msgstr ""
+"Numer seryjny %(name)s produktu %(product)s opuścił magazyn inną drogą "
+"(złomowanie, inwentaryzacja, produkcja) i nie można go tak przyjąć. Przywróć"
+" go tą samą drogą albo zwróć się do administratora."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "Serial number %s already exists for this product."
+msgstr "Numer seryjny %s już istnieje dla tego produktu."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Serial number %s has open operations or reservations. Finish or cancel them "
+"first."
+msgstr ""
+"Numer seryjny %s ma otwarte operacje lub rezerwacje. Najpierw je zakończ "
+"albo anuluj."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "Serial number %s is already shared between companies."
+msgstr "Numer seryjny %s jest już wspólny dla wszystkich firm."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Serial number corrected by %(user)s: %(old)s → %(new)s. Reason: %(reason)s."
+msgstr ""
+"Numer seryjny poprawił(a) %(user)s: %(old)s → %(new)s. Powód: %(reason)s."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "Serial state rows are maintained by Odoo only."
+msgstr "Stany numerów prowadzi wyłącznie Odoo."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_stock_lot__om_number
+msgid "Service number of a serial issued by Odoo for a managed product."
+msgstr ""
+"Numer służbowy numeru seryjnego wydanego przez Odoo dla produktu z numeracją"
+" zarządzaną."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+#: model:ir.model.fields.selection,name:om_managed_serial.selection__om_managed_serial_reason__action__share
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_production_lot_form_managed_serial
+msgid "Share between Companies"
+msgstr "Udostępnij wszystkim firmom"
+
+#. module: om_managed_serial
+#: model:ir.model,name:om_managed_serial.model_stock_move
+msgid "Stock Move"
+msgstr "Przesunięcie"
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "The counter cannot go above %s."
+msgstr "Licznik nie może przekroczyć %s."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "The managed number of a serial is set by Odoo only."
+msgstr "Numer zarządzany ustawia wyłącznie Odoo."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "The new serial number is the same as the current one."
+msgstr "Nowy numer seryjny jest taki sam jak obecny."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_move.py:0
+msgid "The number of Serial Numbers to generate must be greater than zero."
+msgstr "Liczba numerów seryjnych do wygenerowania musi być większa od zera."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"The number of serial numbers to issue must be a whole number, 1 or more."
+msgstr ""
+"Liczba numerów seryjnych do wydania musi być liczbą całkowitą, co najmniej "
+"1."
+
+#. module: om_managed_serial
+#: model:ir.model.constraint,message:om_managed_serial.constraint_om_managed_serial_counter_last_number_range
+msgid "The serial counter is out of range."
+msgstr "Licznik numerów jest poza dozwolonym zakresem."
+
+#. module: om_managed_serial
+#: model:ir.model.constraint,message:om_managed_serial.constraint_om_managed_serial_counter_prefix_uniq
+msgid ""
+"This internal reference is already reserved as a serial prefix of another "
+"product."
+msgstr ""
+"Ten odnośnik wewnętrzny jest już zarezerwowany jako prefiks numerów innego "
+"produktu."
+
+#. module: om_managed_serial
+#: model:ir.model.constraint,message:om_managed_serial.constraint_om_managed_serial_retired_name_uniq
+msgid "This name is already retired."
+msgstr "Ten numer jest już wycofany."
+
+#. module: om_managed_serial
+#: model:ir.model.constraint,message:om_managed_serial.constraint_om_managed_serial_counter_product_uniq
+msgid "This product already has a serial counter."
+msgstr "Ten produkt ma już licznik numerów."
+
+#. module: om_managed_serial
+#: model:ir.model.constraint,message:om_managed_serial.constraint_om_managed_serial_request_key_uniq
+msgid ""
+"This request was already processed. Open the operation again to see its "
+"serial numbers."
+msgstr ""
+"To żądanie zostało już obsłużone. Otwórz operację ponownie, aby zobaczyć jej"
+" numery seryjne."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"This request was already used for something else. Start the operation again."
+msgstr ""
+"To żądanie zostało już użyte do czegoś innego. Rozpocznij operację od nowa."
+
+#. module: om_managed_serial
+#: model:ir.model.constraint,message:om_managed_serial.constraint_om_managed_serial_state_lot_uniq
+msgid "This serial number already has a state row."
+msgstr "Ten numer seryjny ma już rekord stanu."
+
+#. module: om_managed_serial
+#: model:res.groups,comment:om_managed_serial.group_serial_recount
+msgid ""
+"Transition only: can remove units of a managed product that have no serial "
+"number from an internal location to an inventory adjustment location. Empty "
+"by default; take it away from everyone when the transition is over."
+msgstr ""
+"Tylko na czas przejścia: może zdjąć sztuki produktu z numeracją zarządzaną, "
+"które nie mają numeru seryjnego, z lokalizacji wewnętrznej na lokalizację "
+"korekt inwentaryzacyjnych. Domyślnie nikt nie ma tego uprawnienia; po "
+"zakończeniu przejścia odbierz je wszystkim."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "Type the new serial number, without spaces at the ends."
+msgstr "Wpisz nowy numer seryjny, bez spacji na początku i na końcu."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid "Write the reason for removing the product from management."
+msgstr "Wpisz powód wyłączenia numeracji zarządzanej."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "Write the reason for the change."
+msgstr "Wpisz powód zmiany."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid "Write the reason for the correction."
+msgstr "Wpisz powód poprawki."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "You have no access to company %s."
+msgstr "Nie masz dostępu do firmy %s."
