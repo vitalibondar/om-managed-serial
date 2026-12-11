@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_om_managed_serial_help_form" model="ir.ui.view">
+        <field name="name">om.managed.serial.help.form</field>
+        <field name="model">om.managed.serial.help</field>
+        <field name="arch" type="xml">
+            <form string="Managed Serials: How It Works" create="0">
+                <div name="om_managed_serial_help">
+                    <h3>What it does</h3>
+                    <p>For a <b>managed</b> product Odoo gives every unit its own serial number <b>&lt;internal reference&gt;-NNN</b>, for example 700645-001, 700645-002. Nobody types or invents a new number. One number is one unit, in all companies together, for good.</p>
+                    <p>Products without the "Managed Serial" flag work as before.</p>
+
+                    <h3>Make a product managed (administrator)</h3>
+                    <ol>
+                        <li>On the product, set tracking to "By Unique Serial Number" and fill in an internal reference that no other product has.</li>
+                        <li>Press <b>Enable Managed Serial</b>. Numbers that already look like &lt;internal reference&gt;-NNN are adopted; old and factory numbers stay and can still be picked.</li>
+                        <li>If Odoo lists numbers that a person must fix, rename them and press the button again.</li>
+                        <li>Labels printed ahead: press <b>Reconcile Counter</b> and raise the counter to the last printed number.</li>
+                    </ol>
+                    <p>Only members of the group "Managed Serial Administrator" see these buttons.</p>
+
+                    <h3>Get a number in a receipt</h3>
+                    <ol>
+                        <li>Open the receipt and its detailed operations.</li>
+                        <li>Press <b>Generate Serials/Lots</b> and enter how many units. A first number typed there is ignored: Odoo gives the next numbers itself.</li>
+                        <li>Print the labels, put them on the things, validate the receipt.</li>
+                    </ol>
+                    <p>A number is taken when you press the button. A cancelled receipt does not give it back; the next receipt continues with the next number.</p>
+                    <p>A thing that already has a number (a return, a repair) comes back with that number: type or scan it, or pick it from the list.</p>
+
+                    <h3>Get a number in manufacturing</h3>
+                    <p>In the manufacturing order, press the button next to the Lot/Serial Number field that creates a new number. Odoo takes it from the same counter. Producing a batch gives each unit its own number the same way.</p>
+
+                    <h3>Things in stock without a number</h3>
+                    <p>Units of a managed product that lie in stock without a serial number cannot be moved, delivered or scrapped. Give them numbers once:</p>
+                    <ol>
+                        <li>The administrator gives one person the group "Serial Recount" for this time.</li>
+                        <li>That person counts these units down in Physical Inventory.</li>
+                        <li>Make a receipt of the same quantity, press <b>Generate Serials/Lots</b>, put the labels on and validate.</li>
+                        <li>The administrator takes the group away again.</li>
+                    </ol>
+
+                    <h3>When Odoo refuses</h3>
+                    <ul>
+                        <li><b>The number does not exist for the product.</b> A new number was typed or scanned. Press <b>Generate Serials/Lots</b>, or pick a number that exists.</li>
+                        <li><b>Every unit needs a serial number.</b> A line has no number. Press <b>Generate Serials/Lots</b>, or pick an existing number.</li>
+                        <li><b>One serial number is exactly one unit.</b> A line has a quantity above 1. Split it into lines of 1.</li>
+                        <li><b>The number is not in the source location.</b> In Odoo this number is somewhere else. Pick the number that is here. If the thing really is here, first move it here in Odoo with an internal transfer from where Odoo shows it.</li>
+                        <li><b>The number is already in use.</b> It is already in stock, maybe in another company. Ask the administrator.</li>
+                        <li><b>The number left stock in another way.</b> It was scrapped, counted out or used in manufacturing. Bring it back the same way: from the same scrap location, by a count, by unbuilding. Or ask the administrator.</li>
+                        <li><b>The serial number cannot be edited, duplicated or deleted.</b> Issued numbers do not change. A real mistake: the administrator uses <b>Correct Serial</b>. An unused number: leave it.</li>
+                        <li><b>The counter does not know the number.</b> Someone created this number around the checks. The administrator presses <b>Reconcile Counter</b>.</li>
+                        <li><b>The counter would jump.</b> The counter would grow by more than 1000 numbers. If that is right, tick "Confirm the jump" and apply again.</li>
+                        <li><b>The counter reached the limit.</b> The product has used all numbers up to 99999. Ask the administrator.</li>
+                        <li><b>Only a Managed Serial Administrator can do this.</b> Ask the administrator.</li>
+                    </ul>
+
+                    <h3>For the administrator</h3>
+                    <ul>
+                        <li><b>Serial Counters</b> (Inventory → Configuration): the prefix and the last number of every managed product.</li>
+                        <li><b>Correct Serial</b> (on the serial number): renames a wrong number. A reason is required; the old name is never used again.</li>
+                        <li><b>Remove from Management</b> (on the product): the emergency exit. A reason is required. The numbers of the product are no longer protected; the prefix and the counter stay reserved.</li>
+                        <li><b>Share between Companies</b> (on an old serial number that belongs to one company): makes it one record for all companies.</li>
+                    </ul>
+                </div>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_om_managed_serial_help" model="ir.actions.act_window">
+        <field name="name">Managed Serials: How It Works</field>
+        <field name="res_model">om.managed.serial.help</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_om_managed_serial_help_form"/>
+        <field name="target">new</field>
+        <field name="context">{'dialog_size': 'extra-large'}</field>
+    </record>
+
+    <menuitem id="menu_om_managed_serial_help"
+              name="Managed Serials: How It Works"
+              parent="stock.menu_stock_config_settings"
+              action="action_om_managed_serial_help"
+              sequence="91"/>
+</odoo>

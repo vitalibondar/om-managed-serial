@@ -14,6 +14,7 @@
         "views/product_views.xml",
         "views/stock_lot_views.xml",
         "views/counter_views.xml",
+        "views/help_views.xml",
     ],
     "installable": True,
     "application": False,

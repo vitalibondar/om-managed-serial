@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 02:18+0000\n"
-"PO-Revision-Date: 2026-12-03 02:18+0000\n"
+"POT-Creation-Date: 2026-12-07 10:11+0000\n"
+"PO-Revision-Date: 2026-12-07 10:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -21,10 +21,165 @@ msgstr ""
 #: code:addons/om_managed_serial/models/stock_lot.py:0
 msgid ""
 "%(name)s is not a valid number for %(product)s. Valid numbers look like "
-"%(sample)s."
+"%(sample)s. Type the number in this form."
 msgstr ""
 "%(name)s nie jest poprawnym numerem dla produktu %(product)s. Poprawny numer"
-" wygląda tak: %(sample)s."
+" wygląda tak: %(sample)s. Wpisz numer w tej postaci."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>Correct Serial</b> (on the serial number): renames a wrong number. A "
+"reason is required; the old name is never used again."
+msgstr ""
+"<b>Popraw numer seryjny</b> (na numerze seryjnym): zmienia błędny numer. "
+"Trzeba podać powód; starego numeru nie użyje się ponownie."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>Every unit needs a serial number.</b> A line has no number. Press "
+"<b>Generate Serials/Lots</b>, or pick an existing number."
+msgstr ""
+"<b>Każda sztuka musi mieć numer seryjny.</b> Pozycja nie ma numeru. Kliknij "
+"<b>Generuj numery serii/partii</b> albo wybierz istniejący numer."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>One serial number is exactly one unit.</b> A line has a quantity above 1."
+" Split it into lines of 1."
+msgstr ""
+"<b>Jeden numer seryjny to dokładnie jedna sztuka.</b> Pozycja ma ilość "
+"większą niż 1. Rozdziel ją na pozycje po 1."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>Only a Managed Serial Administrator can do this.</b> Ask the "
+"administrator."
+msgstr ""
+"<b>To może zrobić tylko administrator numeracji zarządzanej.</b> Zwróć się "
+"do administratora."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>Remove from Management</b> (on the product): the emergency exit. A reason"
+" is required. The numbers of the product are no longer protected; the prefix"
+" and the counter stay reserved."
+msgstr ""
+"<b>Wyłącz numerację zarządzaną</b> (na produkcie): wyjście awaryjne. Trzeba "
+"podać powód. Numery produktu przestają być chronione; prefiks i licznik "
+"pozostają zarezerwowane."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>Serial Counters</b> (Inventory → Configuration): the prefix and the last "
+"number of every managed product."
+msgstr ""
+"<b>Liczniki numerów seryjnych</b> (Magazyn → Konfiguracja): prefiks i "
+"ostatni numer każdego produktu z numeracją zarządzaną."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>Share between Companies</b> (on an old serial number that belongs to one "
+"company): makes it one record for all companies."
+msgstr ""
+"<b>Udostępnij wszystkim firmom</b> (na starym numerze seryjnym, który należy"
+" do jednej firmy): robi z niego jeden rekord dla wszystkich firm."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>The counter does not know the number.</b> Someone created this number "
+"around the checks. The administrator presses <b>Reconcile Counter</b>."
+msgstr ""
+"<b>Licznik nie zna numeru.</b> Ktoś utworzył ten numer z pominięciem "
+"kontroli. Administrator klika <b>Uzgodnij licznik</b>."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>The counter reached the limit.</b> The product has used all numbers up to"
+" 99999. Ask the administrator."
+msgstr ""
+"<b>Licznik osiągnął limit.</b> Produkt wykorzystał wszystkie numery do "
+"99999. Zwróć się do administratora."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>The counter would jump.</b> The counter would grow by more than 1000 "
+"numbers. If that is right, tick \"Confirm the jump\" and apply again."
+msgstr ""
+"<b>Licznik by przeskoczył.</b> Licznik wzrósłby o więcej niż 1000 numerów. "
+"Jeśli tak ma być, zaznacz „Potwierdź przeskok” i zastosuj ponownie."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>The number does not exist for the product.</b> A new number was typed or "
+"scanned. Press <b>Generate Serials/Lots</b>, or pick a number that exists."
+msgstr ""
+"<b>Numer nie istnieje dla produktu.</b> Wpisano lub zeskanowano nowy numer. "
+"Kliknij <b>Generuj numery serii/partii</b> albo wybierz istniejący numer."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>The number is already in use.</b> It is already in stock, maybe in "
+"another company. Ask the administrator."
+msgstr ""
+"<b>Numer jest już używany.</b> Jest już na stanie, być może w innej firmie. "
+"Zwróć się do administratora."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>The number is not in the source location.</b> In Odoo this number is "
+"somewhere else. Pick the number that is here. If the thing really is here, "
+"first move it here in Odoo with an internal transfer from where Odoo shows "
+"it."
+msgstr ""
+"<b>Numeru nie ma w lokalizacji źródłowej.</b> W Odoo ten numer jest gdzie "
+"indziej. Wybierz numer, który jest tutaj. Jeśli rzecz naprawdę jest tutaj, "
+"najpierw przenieś ją w Odoo przesunięciem wewnętrznym z miejsca, które "
+"pokazuje Odoo."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>The number left stock in another way.</b> It was scrapped, counted out or"
+" used in manufacturing. Bring it back the same way: from the same scrap "
+"location, by a count, by unbuilding. Or ask the administrator."
+msgstr ""
+"<b>Numer opuścił magazyn inną drogą.</b> Został zezłomowany, zdjęty "
+"inwentaryzacją albo zużyty w produkcji. Przywróć go tą samą drogą: z tej "
+"samej lokalizacji złomu, inwentaryzacją, demontażem. Albo zwróć się do "
+"administratora."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"<b>The serial number cannot be edited, duplicated or deleted.</b> Issued "
+"numbers do not change. A real mistake: the administrator uses <b>Correct "
+"Serial</b>. An unused number: leave it."
+msgstr ""
+"<b>Numeru seryjnego nie można edytować, powielić ani usunąć.</b> Wydane "
+"numery się nie zmieniają. Prawdziwy błąd: administrator używa <b>Popraw "
+"numer seryjny</b>. Nieużywany numer: zostaw go."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"A number is taken when you press the button. A cancelled receipt does not "
+"give it back; the next receipt continues with the next number."
+msgstr ""
+"Numer jest zajmowany w chwili kliknięcia. Anulowane przyjęcie go nie zwraca;"
+" następne przyjęcie dostaje kolejny numer."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -39,29 +194,35 @@ msgstr ""
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "A request key is required to issue serial numbers."
-msgstr "Do wydania numerów seryjnych potrzebny jest klucz żądania."
+msgid ""
+"A request key is required to issue serial numbers. Send a new unique key "
+"with each request."
+msgstr ""
+"Do wydania numerów seryjnych potrzebny jest klucz żądania. Wysyłaj nowy, "
+"unikalny klucz z każdym żądaniem."
 
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "A retired name cannot be changed."
-msgstr "Wycofanego numeru nie można zmienić."
+msgid "A retired name cannot be changed: it stays withdrawn for good."
+msgstr "Wycofanego numeru nie można zmienić: pozostaje wycofany na stałe."
 
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "A retired name cannot be deleted."
-msgstr "Wycofanego numeru nie można usunąć."
+msgid "A retired name cannot be deleted: it stays withdrawn for good."
+msgstr "Wycofanego numeru nie można usunąć: pozostaje wycofany na stałe."
 
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
 msgid ""
-"A serial counter cannot be deleted: its prefix and numbers stay reserved."
+"A serial counter cannot be deleted: its prefix and numbers stay reserved. To"
+" stop numbering, press \"Remove from Management\" on the product."
 msgstr ""
 "Licznika numerów nie można usunąć: jego prefiks i numery pozostają "
-"zarezerwowane."
+"zarezerwowane. Aby zatrzymać numerację, kliknij „Wyłącz numerację "
+"zarządzaną” na produkcie."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -73,21 +234,42 @@ msgstr ""
 "produkcie."
 
 #. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"A thing that already has a number (a return, a repair) comes back with that "
+"number: type or scan it, or pick it from the list."
+msgstr ""
+"Rzecz, która ma już numer (zwrot, naprawa), wraca z tym numerem: wpisz go, "
+"zeskanuj albo wybierz z listy."
+
+#. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__action
 msgid "Action"
 msgstr "Akcja"
 
 #. module: om_managed_serial
-#. odoo-python
-#: code:addons/om_managed_serial/models/counter.py:0
-msgid "An issue request cannot be changed."
-msgstr "Żądania wydania numerów nie można zmienić."
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_reason__action
+msgid "Administrator action that this dialog carries out."
+msgstr "Akcja administratora, którą wykonuje to okno."
 
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "An issue request cannot be deleted."
-msgstr "Żądania wydania numerów nie można usunąć."
+msgid ""
+"An issue request cannot be changed: it records numbers that were already "
+"issued."
+msgstr ""
+"Żądania wydania numerów nie można zmienić: zapisuje numery, które już "
+"wydano."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid ""
+"An issue request cannot be deleted: it records numbers that were already "
+"issued."
+msgstr ""
+"Żądania wydania numerów nie można usunąć: zapisuje numery, które już wydano."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -119,9 +301,19 @@ msgid "Cancel"
 msgstr "Anuluj"
 
 #. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "Close"
+msgstr "Zamknij"
+
+#. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__company_id
 msgid "Company"
 msgstr "Firma"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_request__company_id
+msgid "Company of the operation that asked for the numbers."
+msgstr "Firma operacji, która zażądała numerów."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__confirm_jump
@@ -138,6 +330,7 @@ msgstr "Popraw numer seryjny"
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__create_uid
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_help__create_uid
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__create_uid
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__create_uid
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__create_uid
@@ -147,6 +340,7 @@ msgstr "Utworzone przez"
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__create_date
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_help__create_date
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__create_date
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__create_date
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__create_date
@@ -156,6 +350,7 @@ msgstr "Data utworzenia"
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__display_name
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_help__display_name
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__display_name
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__display_name
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__display_name
@@ -164,19 +359,86 @@ msgid "Display Name"
 msgstr "Nazwa wyświetlana"
 
 #. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_request__origin
+msgid "Document the numbers were issued for."
+msgstr "Dokument, dla którego wydano numery."
+
+#. module: om_managed_serial
 #: model_terms:ir.ui.view,arch_db:om_managed_serial.product_normal_form_view_managed_serial
 #: model_terms:ir.ui.view,arch_db:om_managed_serial.product_template_form_view_managed_serial
 msgid "Enable Managed Serial"
 msgstr "Włącz numerację zarządzaną"
 
 #. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"For a <b>managed</b> product Odoo gives every unit its own serial number "
+"<b>&lt;internal reference&gt;-NNN</b>, for example 700645-001, 700645-002. "
+"Nobody types or invents a new number. One number is one unit, in all "
+"companies together, for good."
+msgstr ""
+"Dla produktu z <b>numeracją zarządzaną</b> Odoo nadaje każdej sztuce własny "
+"numer seryjny <b>&lt;odnośnik wewnętrzny&gt;-NNN</b>, na przykład "
+"700645-001, 700645-002. Nikt nie wpisuje ani nie wymyśla nowego numeru. "
+"Jeden numer to jedna sztuka, we wszystkich firmach razem, na stałe."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "For the administrator"
+msgstr "Dla administratora"
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "Get a number in a receipt"
+msgstr "Numer w przyjęciu"
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "Get a number in manufacturing"
+msgstr "Numer w produkcji"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_request__quantity
+msgid "How many numbers were asked for."
+msgstr "Ile numerów zażądano."
+
+#. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__id
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_help__id
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__id
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__id
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__id
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_state__id
 msgid "ID"
 msgstr "ID"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_request__key
+msgid ""
+"Identifies what the numbers were issued for. The same key always returns the"
+" same numbers."
+msgstr ""
+"Określa, do czego wydano numery. Ten sam klucz zawsze zwraca te same numery."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"If Odoo lists numbers that a person must fix, rename them and press the "
+"button again."
+msgstr ""
+"Jeśli Odoo pokaże numery, które musi poprawić człowiek, zmień je i kliknij "
+"przycisk ponownie."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"In the manufacturing order, press the button next to the Lot/Serial Number "
+"field that creates a new number. Odoo takes it from the same counter. "
+"Producing a batch gives each unit its own number the same way."
+msgstr ""
+"W zleceniu produkcyjnym kliknij przy polu Partia/Numer seryjny przycisk, "
+"który tworzy nowy numer. Odoo bierze go z tego samego licznika. Produkcja "
+"serii w ten sam sposób nadaje każdej sztuce własny numer."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,help:om_managed_serial.field_stock_move_line__om_settled_by_id
@@ -197,10 +459,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/om_managed_serial/models/product.py:0
 msgid ""
-"Internal reference %s is reserved as the serial prefix of another product."
+"Internal reference %s is reserved as the serial prefix of another product. "
+"Give this product another internal reference."
 msgstr ""
 "Odnośnik wewnętrzny %s jest zarezerwowany jako prefiks numerów innego "
-"produktu."
+"produktu. Nadaj temu produktowi inny odnośnik wewnętrzny."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,help:om_managed_serial.field_product_product__managed_serial_prefix
@@ -212,6 +475,15 @@ msgstr ""
 "dla tego produktu na stałe."
 
 #. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_counter__prefix
+msgid ""
+"Internal reference of the product when it became managed. Every number "
+"starts with it."
+msgstr ""
+"Odnośnik wewnętrzny produktu z chwili włączenia numeracji zarządzanej. Od "
+"niego zaczyna się każdy numer."
+
+#. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_stock_lot__om_request_id
 msgid "Issue Request"
 msgstr "Żądanie wydania"
@@ -219,13 +491,26 @@ msgstr "Żądanie wydania"
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "Issue requests are recorded by Odoo only."
-msgstr "Żądania wydania numerów zapisuje wyłącznie Odoo."
+msgid ""
+"Issue requests are recorded by Odoo only. Get numbers with \"Generate "
+"Serials/Lots\" in the operation."
+msgstr ""
+"Żądania wydania numerów zapisuje wyłącznie Odoo. Numery dostaniesz "
+"przyciskiem „Generuj numery serii/partii” w operacji."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__key
 msgid "Key"
 msgstr "Klucz"
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"Labels printed ahead: press <b>Reconcile Counter</b> and raise the counter "
+"to the last printed number."
+msgstr ""
+"Etykiety wydrukowane z wyprzedzeniem: kliknij <b>Uzgodnij licznik</b> i "
+"podnieś licznik do ostatniego wydrukowanego numeru."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__last_number
@@ -235,6 +520,7 @@ msgstr "Ostatni wydany numer"
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__write_uid
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_help__write_uid
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__write_uid
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__write_uid
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__write_uid
@@ -244,12 +530,27 @@ msgstr "Ostatnio aktualizowane przez"
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__write_date
+#: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_help__write_date
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__write_date
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__write_date
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__write_date
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_state__write_date
 msgid "Last Updated on"
 msgstr "Data ostatniej aktualizacji"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_counter__last_number
+msgid "Last number the counter gave out. It only grows."
+msgstr "Ostatni numer wydany przez licznik. Licznik tylko rośnie."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_product_product__managed_serial_last_number
+msgid ""
+"Last number the counter gave out. The next serial number gets this number "
+"plus one."
+msgstr ""
+"Ostatni numer wydany przez licznik. Następny numer seryjny dostanie tę "
+"liczbę plus jeden."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_reason__new_value
@@ -281,6 +582,20 @@ msgid ""
 msgstr ""
 "Udostępniono wszystkim firmom przez: %(user)s (wcześniej: %(company)s). "
 "Powód: %(reason)s."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "Make a product managed (administrator)"
+msgstr "Włączenie numeracji zarządzanej (administrator)"
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"Make a receipt of the same quantity, press <b>Generate Serials/Lots</b>, put"
+" the labels on and validate."
+msgstr ""
+"Utwórz przyjęcie tej samej ilości, kliknij <b>Generuj numery "
+"serii/partii</b>, naklej etykiety i zatwierdź."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__managed
@@ -349,9 +664,36 @@ msgid "Managed Serial: Administrator Action"
 msgstr "Numeracja zarządzana: akcja administratora"
 
 #. module: om_managed_serial
+#: model:ir.actions.act_window,name:om_managed_serial.action_om_managed_serial_help
+#: model:ir.model,name:om_managed_serial.model_om_managed_serial_help
+#: model:ir.ui.menu,name:om_managed_serial.menu_om_managed_serial_help
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "Managed Serials: How It Works"
+msgstr "Numeracja zarządzana: jak to działa"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_state__lot_id
+msgid "Managed serial number."
+msgstr "Numer seryjny z numeracji zarządzanej."
+
+#. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__name
 msgid "Name"
 msgstr "Nazwa"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_retired__name
+msgid "Name taken away by a correction. It is never given out again."
+msgstr "Numer wycofany poprawką. Nigdy nie zostanie wydany ponownie."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_reason__new_name
+msgid ""
+"Name the serial number gets. A managed number looks like '<internal "
+"reference>-NNN'; a name that was taken away by a correction cannot be used."
+msgstr ""
+"Nazwa, którą dostanie numer seryjny. Numer zarządzany wygląda tak: "
+"„<odnośnik wewnętrzny>-NNN”; numeru wycofanego poprawką nie można użyć."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_reason__confirm_jump
@@ -371,20 +713,38 @@ msgstr "Nowy numer seryjny"
 #. odoo-python
 #: code:addons/om_managed_serial/models/stock_lot.py:0
 msgid ""
-"Number %s was withdrawn by an earlier correction and cannot be used again."
+"Number %s was withdrawn by an earlier correction and cannot be used again. "
+"Choose another number."
 msgstr ""
 "Numer %s został wycofany wcześniejszą poprawką i nie można go użyć ponownie."
+" Wybierz inny numer."
 
 #. module: om_managed_serial
-#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_counter__managed
 #: model:ir.model.fields,help:om_managed_serial.field_product_product__managed_serial
-#: model:ir.model.fields,help:om_managed_serial.field_stock_lot__om_product_managed
+#: model:ir.model.fields,help:om_managed_serial.field_product_template__managed_serial
 msgid ""
 "Odoo issues serial numbers '<internal reference>-NNN' for this product and "
 "accepts no other new number."
 msgstr ""
 "Odoo samo wydaje numery seryjne „<odnośnik wewnętrzny>-NNN” dla tego "
 "produktu i nie przyjmuje innych nowych numerów."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_stock_lot__om_product_managed
+msgid "Odoo issues the serial numbers of this product itself."
+msgstr "Odoo samo wydaje numery seryjne tego produktu."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_normal_form_view_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_template_form_view_managed_serial
+msgid ""
+"Odoo starts issuing serial numbers '<internal reference>-NNN' for this "
+"product. Existing numbers of this form are adopted, other numbers stay as "
+"they are."
+msgstr ""
+"Odoo zaczyna samo wydawać numery seryjne „<odnośnik wewnętrzny>-NNN” dla "
+"tego produktu. Istniejące numery w tej postaci zostają przejęte, pozostałe "
+"zostają bez zmian."
 
 #. module: om_managed_serial
 #: model_terms:ir.ui.view,arch_db:om_managed_serial.product_normal_form_view_managed_serial
@@ -397,6 +757,24 @@ msgstr ""
 "nowych numerów. Kontynuować?"
 
 #. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_counter__managed
+msgid ""
+"Off when the product was removed from management. The prefix and the counter"
+" stay reserved."
+msgstr ""
+"Wyłączone, gdy produktowi wyłączono numerację zarządzaną. Prefiks i licznik "
+"pozostają zarezerwowane."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"On the product, set tracking to \"By Unique Serial Number\" and fill in an "
+"internal reference that no other product has."
+msgstr ""
+"Na produkcie ustaw śledzenie „Wg unikalnego numeru seryjnego” i wpisz "
+"odnośnik wewnętrzny, którego nie ma żaden inny produkt."
+
+#. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
 msgid ""
@@ -404,6 +782,20 @@ msgid ""
 msgstr ""
 "To może zrobić tylko administrator numeracji zarządzanej. Zwróć się do "
 "administratora."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"Only members of the group \"Managed Serial Administrator\" see these "
+"buttons."
+msgstr ""
+"Te przyciski widzą tylko członkowie grupy „Administrator numeracji "
+"zarządzanej”."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "Open the receipt and its detailed operations."
+msgstr "Otwórz przyjęcie i jego szczegółowe operacje."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__ordinal
@@ -416,9 +808,39 @@ msgid "Origin"
 msgstr "Źródło"
 
 #. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_request__ordinal
+msgid "Place of the unit in its document: 1, 2, 3…"
+msgstr "Miejsce sztuki w dokumencie: 1, 2, 3…"
+
+#. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_counter__prefix
 msgid "Prefix"
 msgstr "Prefiks"
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"Press <b>Enable Managed Serial</b>. Numbers that already look like "
+"&lt;internal reference&gt;-NNN are adopted; old and factory numbers stay and"
+" can still be picked."
+msgstr ""
+"Kliknij <b>Włącz numerację zarządzaną</b>. Numery, które już wyglądają jak "
+"&lt;odnośnik wewnętrzny&gt;-NNN, zostają przejęte; stare i fabryczne numery "
+"zostają i nadal można je wybierać."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"Press <b>Generate Serials/Lots</b> and enter how many units. A first number "
+"typed there is ignored: Odoo gives the next numbers itself."
+msgstr ""
+"Kliknij <b>Generuj numery serii/partii</b> i wpisz liczbę sztuk. Wpisany tam"
+" pierwszy numer jest pomijany: Odoo samo nadaje kolejne numery."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "Print the labels, put them on the things, validate the receipt."
+msgstr "Wydrukuj etykiety, naklej je na rzeczy, zatwierdź przyjęcie."
 
 #. module: om_managed_serial
 #: model:ir.model,name:om_managed_serial.model_product_template
@@ -432,13 +854,26 @@ msgstr "Produkt"
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-#: code:addons/om_managed_serial/models/product.py:0
 msgid ""
-"Product %(product)s has serial numbers that must be fixed by a person first:\n"
-"%(names)s"
+"Product %(product)s has serial numbers that a person must fix first:\n"
+"%(names)s\n"
+"Correct them with \"Correct Serial\", then reconcile the counter again."
 msgstr ""
 "Produkt %(product)s ma numery seryjne, które najpierw musi poprawić człowiek:\n"
-"%(names)s"
+"%(names)s\n"
+"Popraw je przyciskiem „Popraw numer seryjny”, potem ponownie uzgodnij licznik."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/product.py:0
+msgid ""
+"Product %(product)s has serial numbers that a person must fix first:\n"
+"%(names)s\n"
+"Rename them, then press \"Enable Managed Serial\" again."
+msgstr ""
+"Produkt %(product)s ma numery seryjne, które najpierw musi poprawić człowiek:\n"
+"%(names)s\n"
+"Zmień je, potem ponownie kliknij „Włącz numerację zarządzaną”."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -497,9 +932,12 @@ msgstr ""
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "Product %(product)s: the counter is at %(last)s and cannot be lowered."
+msgid ""
+"Product %(product)s: the counter is at %(last)s and cannot be lowered. Enter"
+" a higher value, or 0 to only re-read the existing numbers."
 msgstr ""
-"Produkt %(product)s: licznik ma wartość %(last)s i nie można go zmniejszyć."
+"Produkt %(product)s: licznik ma wartość %(last)s i nie można go zmniejszyć. "
+"Wpisz wyższą wartość albo 0, aby tylko ponownie odczytać istniejące numery."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -526,8 +964,12 @@ msgstr ""
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/stock_lot.py:0
-msgid "Product %s belongs to one company, so its serial numbers do too."
-msgstr "Produkt %s należy do jednej firmy, więc jego numery seryjne też."
+msgid ""
+"Product %s belongs to one company, so its serial numbers do too and cannot "
+"be shared."
+msgstr ""
+"Produkt %s należy do jednej firmy, więc jego numery seryjne też; nie można "
+"ich udostępnić wszystkim firmom."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -541,24 +983,26 @@ msgstr ""
 
 #. module: om_managed_serial
 #. odoo-python
-#: code:addons/om_managed_serial/wizard/reason.py:0
-msgid "Product %s has no serial counter."
-msgstr "Produkt %s nie ma licznika numerów."
+#: code:addons/om_managed_serial/models/counter.py:0
+msgid "Product %s has no serial counter. Ask the administrator."
+msgstr "Produkt %s nie ma licznika numerów. Zwróć się do administratora."
 
 #. module: om_managed_serial
 #. odoo-python
-#: code:addons/om_managed_serial/models/counter.py:0
+#: code:addons/om_managed_serial/wizard/reason.py:0
 msgid ""
-"Product %s has no serial counter. Ask the administrator to reconcile it."
+"Product %s has no serial counter. Press \"Remove from Management\", then "
+"\"Enable Managed Serial\": the counter is rebuilt from the existing numbers."
 msgstr ""
-"Produkt %s nie ma licznika numerów. Poproś administratora o jego "
-"uzgodnienie."
+"Produkt %s nie ma licznika numerów. Kliknij „Wyłącz numerację zarządzaną”, "
+"potem „Włącz numerację zarządzaną”: licznik zostanie odtworzony z "
+"istniejących numerów."
 
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/product.py:0
-msgid "Product %s is already managed."
-msgstr "Produkt %s ma już numerację zarządzaną."
+msgid "Product %s is already managed. Nothing to do."
+msgstr "Produkt %s ma już numerację zarządzaną. Nic nie trzeba robić."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -586,10 +1030,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/om_managed_serial/models/stock_lot.py:0
 msgid ""
-"Product %s is managed: an existing serial number cannot be moved to it."
+"Product %s is managed: an existing serial number cannot be moved to it. "
+"Press \"Generate Serials/Lots\" in the operation to get a number for it."
 msgstr ""
 "Produkt %s ma numerację zarządzaną: nie można przenieść na niego "
-"istniejącego numeru seryjnego."
+"istniejącego numeru seryjnego. Aby dostać dla niego numer, kliknij „Generuj "
+"numery serii/partii” w operacji."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -644,16 +1090,27 @@ msgstr ""
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/product.py:0
-#: code:addons/om_managed_serial/models/stock_lot.py:0
-msgid "Product %s is not managed."
-msgstr "Produkt %s nie ma numeracji zarządzanej."
+msgid "Product %s is not managed. Nothing to remove."
+msgstr "Produkt %s nie ma numeracji zarządzanej. Nie ma czego wyłączać."
 
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "Product %s is not managed: Odoo does not issue numbers for it."
+msgid ""
+"Product %s is not managed: Odoo does not issue numbers for it. Create its "
+"serial numbers as usual."
 msgstr ""
-"Produkt %s nie ma numeracji zarządzanej: Odoo nie wydaje dla niego numerów."
+"Produkt %s nie ma numeracji zarządzanej: Odoo nie wydaje dla niego numerów. "
+"Twórz jego numery seryjne jak zwykle."
+
+#. module: om_managed_serial
+#. odoo-python
+#: code:addons/om_managed_serial/models/stock_lot.py:0
+msgid ""
+"Product %s is not managed: change the company of its serial number as usual."
+msgstr ""
+"Produkt %s nie ma numeracji zarządzanej: firmę numeru seryjnego zmień jak "
+"zwykle."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -690,10 +1147,36 @@ msgid "Product Variant"
 msgstr "Wariant produktu"
 
 #. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_retired__product_id
+msgid "Product of the withdrawn name."
+msgstr "Produkt wycofanego numeru."
+
+#. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "Product or company not found."
-msgstr "Nie znaleziono produktu lub firmy."
+msgid "Product or company not found. Check the IDs sent in the request."
+msgstr ""
+"Nie znaleziono produktu lub firmy. Sprawdź identyfikatory wysłane w żądaniu."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_counter__product_id
+msgid "Product that this counter numbers."
+msgstr "Produkt, który numeruje ten licznik."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_reason__product_id
+msgid "Product the action applies to."
+msgstr "Produkt, którego dotyczy akcja."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_request__product_id
+msgid "Product the numbers were issued for."
+msgstr "Produkt, dla którego wydano numery."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "Products without the \"Managed Serial\" flag work as before."
+msgstr "Produkty bez znacznika „Numeracja zarządzana” działają jak dotąd."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_request__quantity
@@ -712,10 +1195,25 @@ msgid "Raise Counter To"
 msgstr "Podnieś licznik do"
 
 #. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_normal_form_view_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_template_form_view_managed_serial
+msgid ""
+"Re-read the existing numbers of this product, or raise the counter when "
+"labels were printed ahead."
+msgstr ""
+"Ponownie odczytaj istniejące numery tego produktu albo podnieś licznik, gdy "
+"etykiety wydrukowano z wyprzedzeniem."
+
+#. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_reason__reason
 #: model:ir.model.fields,field_description:om_managed_serial.field_om_managed_serial_retired__reason
 msgid "Reason"
 msgstr "Powód"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_retired__reason
+msgid "Reason given for the correction."
+msgstr "Powód podany przy poprawce."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -736,6 +1234,15 @@ msgid "Remove from Management"
 msgstr "Wyłącz numerację zarządzaną"
 
 #. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_production_lot_form_managed_serial
+msgid ""
+"Remove the company from this serial number, so that all companies use this "
+"one record."
+msgstr ""
+"Usuń firmę z tego numeru seryjnego, aby wszystkie firmy używały tego jednego"
+" rekordu."
+
+#. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/product.py:0
 msgid ""
@@ -746,6 +1253,20 @@ msgstr ""
 "%(prefix)s i licznik pozostają zarezerwowane."
 
 #. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_production_lot_form_managed_serial
+msgid ""
+"Rename this serial number when it is really wrong. The old and the new name "
+"go to the history; the old name is never used again."
+msgstr ""
+"Zmień ten numer seryjny, gdy naprawdę jest błędny. Stary i nowy numer "
+"trafiają do historii; starego numeru nie użyje się ponownie."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_stock_lot__om_request_id
+msgid "Request that issued this number. Set by Odoo."
+msgstr "Żądanie, które wydało ten numer. Ustawia je Odoo."
+
+#. module: om_managed_serial
 #: model:ir.model,name:om_managed_serial.model_om_managed_serial_retired
 msgid "Retired Managed Serial Name"
 msgstr "Wycofany numer zarządzany"
@@ -753,8 +1274,12 @@ msgstr "Wycofany numer zarządzany"
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "Retired names are recorded by Odoo only."
-msgstr "Wycofane numery zapisuje wyłącznie Odoo."
+msgid ""
+"Retired names are recorded by Odoo only. Use \"Correct Serial\" on the "
+"serial number."
+msgstr ""
+"Wycofane numery zapisuje wyłącznie Odoo. Użyj „Popraw numer seryjny” na "
+"numerze seryjnym."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,field_description:om_managed_serial.field_stock_move_line__om_settled_by_id
@@ -791,20 +1316,23 @@ msgstr "Licznik numerów uzgodnił(a) %(user)s: %(old)s → %(new)s."
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "Serial counters are created by Odoo when a product becomes managed."
+msgid ""
+"Serial counters are created by Odoo when a product becomes managed. Press "
+"\"Enable Managed Serial\" on the product."
 msgstr ""
 "Liczniki numerów tworzy Odoo przy włączeniu numeracji zarządzanej na "
-"produkcie."
+"produkcie. Kliknij „Włącz numerację zarządzaną” na produkcie."
 
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/stock_lot.py:0
 msgid ""
 "Serial number %(name)s of %(product)s cannot be deleted: numbers of managed "
-"products stay for good."
+"products stay for good. An unused number does no harm: leave it."
 msgstr ""
 "Numeru seryjnego %(name)s produktu %(product)s nie można usunąć: numery "
-"produktów z numeracją zarządzaną zostają na stałe."
+"produktów z numeracją zarządzaną zostają na stałe. Nieużywany numer nie "
+"szkodzi: zostaw go."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -871,8 +1399,9 @@ msgstr ""
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/stock_lot.py:0
-msgid "Serial number %s already exists for this product."
-msgstr "Numer seryjny %s już istnieje dla tego produktu."
+msgid ""
+"Serial number %s already exists for this product. Choose another number."
+msgstr "Numer seryjny %s już istnieje dla tego produktu. Wybierz inny numer."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -887,8 +1416,9 @@ msgstr ""
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/stock_lot.py:0
-msgid "Serial number %s is already shared between companies."
-msgstr "Numer seryjny %s jest już wspólny dla wszystkich firm."
+msgid "Serial number %s is already shared between companies. Nothing to do."
+msgstr ""
+"Numer seryjny %s jest już wspólny dla wszystkich firm. Nic nie trzeba robić."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -899,10 +1429,28 @@ msgstr ""
 "Numer seryjny poprawił(a) %(user)s: %(old)s → %(new)s. Powód: %(reason)s."
 
 #. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_retired__lot_id
+msgid "Serial number that carried this name before the correction."
+msgstr "Numer seryjny, który miał tę nazwę przed poprawką."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_reason__lot_id
+msgid "Serial number the action applies to."
+msgstr "Numer seryjny, którego dotyczy akcja."
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_request__lot_ids
+msgid "Serial numbers issued for this request."
+msgstr "Numery seryjne wydane dla tego żądania."
+
+#. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "Serial state rows are maintained by Odoo only."
-msgstr "Stany numerów prowadzi wyłącznie Odoo."
+msgid ""
+"Serial state rows are maintained by Odoo only. Move the unit with a stock "
+"operation."
+msgstr ""
+"Stany numerów prowadzi wyłącznie Odoo. Przesuń sztukę operacją magazynową."
 
 #. module: om_managed_serial
 #: model:ir.model.fields,help:om_managed_serial.field_stock_lot__om_number
@@ -925,23 +1473,57 @@ msgid "Stock Move"
 msgstr "Przesunięcie"
 
 #. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_normal_form_view_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.product_template_form_view_managed_serial
+msgid ""
+"Stop issuing numbers for this product. The prefix and the counter stay "
+"reserved; enabling again continues the numbering."
+msgstr ""
+"Zatrzymaj wydawanie numerów dla tego produktu. Prefiks i licznik pozostają "
+"zarezerwowane; ponowne włączenie kontynuuje numerację."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "That person counts these units down in Physical Inventory."
+msgstr "Ta osoba zdejmuje te sztuki ze stanu w menu „Magazyn fizyczny”."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"The administrator gives one person the group \"Serial Recount\" for this "
+"time."
+msgstr ""
+"Administrator na ten czas daje jednej osobie grupę „Przeliczenie bez numerów"
+" seryjnych”."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "The administrator takes the group away again."
+msgstr "Potem administrator odbiera tę grupę."
+
+#. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
 #: code:addons/om_managed_serial/models/stock_lot.py:0
-msgid "The counter cannot go above %s."
-msgstr "Licznik nie może przekroczyć %s."
+msgid "The counter cannot go above %s. Enter a smaller number."
+msgstr "Licznik nie może przekroczyć %s. Wpisz mniejszą liczbę."
 
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/stock_lot.py:0
-msgid "The managed number of a serial is set by Odoo only."
-msgstr "Numer zarządzany ustawia wyłącznie Odoo."
+msgid ""
+"The managed number of a serial is set by Odoo only. Leave this field out of "
+"the request."
+msgstr "Numer zarządzany ustawia wyłącznie Odoo. Pomiń to pole w żądaniu."
 
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/stock_lot.py:0
-msgid "The new serial number is the same as the current one."
-msgstr "Nowy numer seryjny jest taki sam jak obecny."
+msgid ""
+"The new serial number is the same as the current one. Type another number, "
+"or cancel."
+msgstr ""
+"Nowy numer seryjny jest taki sam jak obecny. Wpisz inny numer albo anuluj."
 
 #. module: om_managed_serial
 #. odoo-python
@@ -964,18 +1546,23 @@ msgid "The serial counter is out of range."
 msgstr "Licznik numerów jest poza dozwolonym zakresem."
 
 #. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "Things in stock without a number"
+msgstr "Rzeczy na stanie bez numeru"
+
+#. module: om_managed_serial
 #: model:ir.model.constraint,message:om_managed_serial.constraint_om_managed_serial_counter_prefix_uniq
 msgid ""
 "This internal reference is already reserved as a serial prefix of another "
-"product."
+"product. Give this product another internal reference."
 msgstr ""
 "Ten odnośnik wewnętrzny jest już zarezerwowany jako prefiks numerów innego "
-"produktu."
+"produktu. Nadaj temu produktowi inny odnośnik wewnętrzny."
 
 #. module: om_managed_serial
 #: model:ir.model.constraint,message:om_managed_serial.constraint_om_managed_serial_retired_name_uniq
-msgid "This name is already retired."
-msgstr "Ten numer jest już wycofany."
+msgid "This name is already retired. Choose another number."
+msgstr "Ten numer jest już wycofany. Wybierz inny numer."
 
 #. module: om_managed_serial
 #: model:ir.model.constraint,message:om_managed_serial.constraint_om_managed_serial_counter_product_uniq
@@ -1023,6 +1610,40 @@ msgid "Type the new serial number, without spaces at the ends."
 msgstr "Wpisz nowy numer seryjny, bez spacji na początku i na końcu."
 
 #. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid ""
+"Units of a managed product that lie in stock without a serial number cannot "
+"be moved, delivered or scrapped. Give them numbers once:"
+msgstr ""
+"Sztuk produktu z numeracją zarządzaną, które leżą na stanie bez numeru "
+"seryjnego, nie można przesuwać, wydawać ani złomować. Nadaj im numery jeden "
+"raz:"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_state__quantity
+msgid ""
+"Units of this number in internal and transit locations of all companies "
+"together. At most 1."
+msgstr ""
+"Sztuki tego numeru w lokalizacjach wewnętrznych i tranzytowych wszystkich "
+"firm razem. Najwyżej 1."
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "What it does"
+msgstr "Co to robi"
+
+#. module: om_managed_serial
+#: model_terms:ir.ui.view,arch_db:om_managed_serial.view_om_managed_serial_help_form
+msgid "When Odoo refuses"
+msgstr "Gdy Odoo odmawia"
+
+#. module: om_managed_serial
+#: model:ir.model.fields,help:om_managed_serial.field_om_managed_serial_reason__reason
+msgid "Why you do this. It is written to the history."
+msgstr "Dlaczego to robisz. Zostanie zapisane w historii."
+
+#. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/product.py:0
 msgid "Write the reason for removing the product from management."
@@ -1043,5 +1664,9 @@ msgstr "Wpisz powód poprawki."
 #. module: om_managed_serial
 #. odoo-python
 #: code:addons/om_managed_serial/models/counter.py:0
-msgid "You have no access to company %s."
-msgstr "Nie masz dostępu do firmy %s."
+msgid ""
+"You have no access to company %s. Choose a company you work in, or ask the "
+"administrator for access."
+msgstr ""
+"Nie masz dostępu do firmy %s. Wybierz firmę, w której pracujesz, albo poproś"
+" administratora o dostęp."

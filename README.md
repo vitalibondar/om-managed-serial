@@ -62,7 +62,14 @@ Products without the "Managed Serial" flag are not touched by any check of this 
      Inventory "User" rights, which its dialogs need.
    - **Serial Recount** — leave empty. See "Transition" below.
 
-Polish translation is included (`i18n/pl.po`).
+Polish, Ukrainian and Russian translations are included (`i18n/pl.po`, `uk.po`, `ru.po`).
+
+Help for the people who use it:
+
+- inside Odoo: **Inventory → Configuration → Managed Serials: How It Works** (stock managers see this
+  menu), plus a tooltip on every button and field of the addon;
+- [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) — warehouse staff, administrator, refusals and what to do;
+- [`docs/DECISIONS.md`](docs/DECISIONS.md) — what was decided, why, and what would be different otherwise.
 
 ## Use
 
@@ -91,8 +98,9 @@ the counter stay reserved for this product; switching the flag on again continue
 a serial must be taken off and put back with a number. Give one person the **Serial Recount**
 group for that time: they can count such units down in an inventory adjustment (internal location
 → the inventory adjustment location of the product). Nothing else without a serial is allowed,
-even for them — scrap is not an adjustment. Then generate numbers and count the units in again
-with the serial. Take the group away afterwards.
+even for them — scrap is not an adjustment. Then make a receipt of the same quantity, press
+**Generate Serials/Lots**, label the units and validate: they are back in stock, each with its own
+number. Take the group away afterwards.
 
 **For integrations.** `om.managed.serial.counter.issue_serials(product_id, quantity, request_key,
 company_id)` is the single issuing function. `request_key` is any stable string that identifies
@@ -150,6 +158,9 @@ company. `P` is a storable product tracked by unique serial number, internal ref
 15. Scrap a unit of `P` with its serial. A receipt from the vendor with the same serial: refused
     ("left stock in another way"). Deliver another unit to a customer and receive it back from the
     customer location: accepted.
+16. As a stock manager, open Inventory → Configuration → Managed Serials: How It Works: a dialog
+    with the page and a Close button. Switch the user language to Polish, Ukrainian and Russian and
+    open it again: the page, the menu entry and the button tooltips on the product are translated.
 
 ## Automated tests
 
@@ -175,7 +186,12 @@ odoo-bin -d <new database> -i om_managed_serial,om_managed_serial_mrp \
   expects the tests to fail each time. It edits the source files temporarily and restores them.
   Run it against a database that has Manufacturing, with the tests of both addons. One guard is
   outside the script and is checked on a new database: see the note at its end.
-- `tools/build_pl.py` rebuilds `i18n/pl.po` from the exported `.pot` files.
+- `tools/build_po.py` rebuilds `i18n/pl.po`, `uk.po` and `ru.po` of both addons from the exported
+  `.pot` files and the texts in `tools/translations/`; `--check` only checks. It refuses to write
+  when a message has no text, when placeholders (`%s`, `%(name)s`) or markup differ from the message,
+  or when a text belongs to a message that no longer exists. The tests `test_translations_are_complete`
+  make the same check against the terms Odoo itself finds in the code and the views, so a new message
+  without translation fails the test run.
 
 ## Deliberately not covered
 

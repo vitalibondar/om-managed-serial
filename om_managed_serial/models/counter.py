@@ -45,16 +45,24 @@ class ManagedSerialCounter(models.Model):
 
     product_id = fields.Many2one(
         "product.product", string="Product", required=True, readonly=True,
-        ondelete="restrict", index=True)
-    prefix = fields.Char(required=True, readonly=True)
-    last_number = fields.Integer(string="Last Issued Number", readonly=True)
-    managed = fields.Boolean(related="product_id.managed_serial", string="Managed")
+        ondelete="restrict", index=True,
+        help="Product that this counter numbers.")
+    prefix = fields.Char(
+        required=True, readonly=True,
+        help="Internal reference of the product when it became managed. Every number starts with it.")
+    last_number = fields.Integer(
+        string="Last Issued Number", readonly=True,
+        help="Last number the counter gave out. It only grows.")
+    managed = fields.Boolean(
+        related="product_id.managed_serial", string="Managed",
+        help="Off when the product was removed from management. The prefix and the counter stay reserved.")
 
     _sql_constraints = [
         ("product_uniq", "unique(product_id)",
          "This product already has a serial counter."),
         ("prefix_uniq", "unique(prefix)",
-         "This internal reference is already reserved as a serial prefix of another product."),
+         "This internal reference is already reserved as a serial prefix of another product. "
+         "Give this product another internal reference."),
         ("last_number_range", "CHECK(last_number >= 0 AND last_number <= %d)" % LIMIT,
          "The serial counter is out of range."),
     ]
@@ -65,7 +73,9 @@ class ManagedSerialCounter(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         if not is_trusted(self.env):
-            raise UserError(_("Serial counters are created by Odoo when a product becomes managed."))
+            raise UserError(_(
+                "Serial counters are created by Odoo when a product becomes managed. "
+                "Press \"Enable Managed Serial\" on the product."))
         return super().create(vals_list)
 
     def write(self, vals):
@@ -74,7 +84,9 @@ class ManagedSerialCounter(models.Model):
         return super().write(vals)
 
     def unlink(self):
-        raise UserError(_("A serial counter cannot be deleted: its prefix and numbers stay reserved."))
+        raise UserError(_(
+            "A serial counter cannot be deleted: its prefix and numbers stay reserved. "
+            "To stop numbering, press \"Remove from Management\" on the product."))
 
     # ------------------------------------------------------------------
     # Issuing: the only way to create a managed number
@@ -100,19 +112,23 @@ class ManagedSerialCounter(models.Model):
         if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity < 1:
             raise UserError(_("The number of serial numbers to issue must be a whole number, 1 or more."))
         if not request_key or not isinstance(request_key, str):
-            raise UserError(_("A request key is required to issue serial numbers."))
+            raise UserError(_(
+                "A request key is required to issue serial numbers. Send a new unique key with each request."))
         product = env["product.product"].browse(product.id)
         company = env["res.company"].browse(company.id)
         if not product.exists() or not company.exists():
-            raise UserError(_("Product or company not found."))
+            raise UserError(_("Product or company not found. Check the IDs sent in the request."))
         env["stock.lot"].check_access("create")
         product.check_access("read")
         if not env.su and company not in env.user.company_ids:
-            raise AccessError(_("You have no access to company %s.", company.display_name))
+            raise AccessError(_(
+                "You have no access to company %s. Choose a company you work in, "
+                "or ask the administrator for access.", company.display_name))
         sproduct = product.sudo()
         if not sproduct.managed_serial:
             raise UserError(_(
-                "Product %s is not managed: Odoo does not issue numbers for it.",
+                "Product %s is not managed: Odoo does not issue numbers for it. "
+                "Create its serial numbers as usual.",
                 sproduct.display_name))
 
         # 2. Same key: same answer, nothing new.
@@ -139,7 +155,7 @@ class ManagedSerialCounter(models.Model):
         row = env.cr.fetchone()
         if not row:
             raise UserError(_(
-                "Product %s has no serial counter. Ask the administrator to reconcile it.",
+                "Product %s has no serial counter. Ask the administrator.",
                 sproduct.display_name))
         counter_id, last = row
 
@@ -267,14 +283,16 @@ class ManagedSerialCounter(models.Model):
             product = counter.product_id
             if new_value and new_value < last:
                 raise UserError(_(
-                    "Product %(product)s: the counter is at %(last)s and cannot be lowered.",
+                    "Product %(product)s: the counter is at %(last)s and cannot be lowered. "
+                    "Enter a higher value, or 0 to only re-read the existing numbers.",
                     product=product.display_name, last=last))
             if new_value > LIMIT:
-                raise UserError(_("The counter cannot go above %s.", LIMIT))
+                raise UserError(_("The counter cannot go above %s. Enter a smaller number.", LIMIT))
             numbers, problems = self._scan_lots(product, counter.prefix)
             if problems:
                 raise UserError(_(
-                    "Product %(product)s has serial numbers that must be fixed by a person first:\n%(names)s",
+                    "Product %(product)s has serial numbers that a person must fix first:\n%(names)s\n"
+                    "Correct them with \"Correct Serial\", then reconcile the counter again.",
                     product=product.display_name, names="\n".join(problems)))
             target = max([last, new_value or 0] + list(numbers.values()))
             check_jump(self.env, product, last, target, confirm_jump)
@@ -295,13 +313,21 @@ class ManagedSerialRequest(models.Model):
     _rec_name = "key"
     _order = "id desc"
 
-    key = fields.Char(required=True, readonly=True, index=True)
-    product_id = fields.Many2one("product.product", required=True, readonly=True, ondelete="restrict")
-    quantity = fields.Integer(required=True, readonly=True)
-    company_id = fields.Many2one("res.company", required=True, readonly=True)
-    origin = fields.Char(readonly=True, index=True)
-    ordinal = fields.Integer(readonly=True)
-    lot_ids = fields.One2many("stock.lot", "om_request_id", string="Serial Numbers", readonly=True)
+    key = fields.Char(
+        required=True, readonly=True, index=True,
+        help="Identifies what the numbers were issued for. The same key always returns the same numbers.")
+    product_id = fields.Many2one(
+        "product.product", required=True, readonly=True, ondelete="restrict",
+        help="Product the numbers were issued for.")
+    quantity = fields.Integer(required=True, readonly=True, help="How many numbers were asked for.")
+    company_id = fields.Many2one(
+        "res.company", required=True, readonly=True,
+        help="Company of the operation that asked for the numbers.")
+    origin = fields.Char(readonly=True, index=True, help="Document the numbers were issued for.")
+    ordinal = fields.Integer(readonly=True, help="Place of the unit in its document: 1, 2, 3…")
+    lot_ids = fields.One2many(
+        "stock.lot", "om_request_id", string="Serial Numbers", readonly=True,
+        help="Serial numbers issued for this request.")
 
     _sql_constraints = [
         ("key_uniq", "unique(key)",
@@ -311,14 +337,16 @@ class ManagedSerialRequest(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         if not is_trusted(self.env):
-            raise UserError(_("Issue requests are recorded by Odoo only."))
+            raise UserError(_(
+                "Issue requests are recorded by Odoo only. "
+                "Get numbers with \"Generate Serials/Lots\" in the operation."))
         return super().create(vals_list)
 
     def write(self, vals):
-        raise UserError(_("An issue request cannot be changed."))
+        raise UserError(_("An issue request cannot be changed: it records numbers that were already issued."))
 
     def unlink(self):
-        raise UserError(_("An issue request cannot be deleted."))
+        raise UserError(_("An issue request cannot be deleted: it records numbers that were already issued."))
 
 
 class ManagedSerialState(models.Model):
@@ -334,8 +362,12 @@ class ManagedSerialState(models.Model):
     _description = "Managed Serial Stock State"
     _rec_name = "lot_id"
 
-    lot_id = fields.Many2one("stock.lot", required=True, readonly=True, ondelete="cascade", index=True)
-    quantity = fields.Float(readonly=True, digits="Product Unit of Measure")
+    lot_id = fields.Many2one(
+        "stock.lot", required=True, readonly=True, ondelete="cascade", index=True,
+        help="Managed serial number.")
+    quantity = fields.Float(
+        readonly=True, digits="Product Unit of Measure",
+        help="Units of this number in internal and transit locations of all companies together. At most 1.")
 
     _sql_constraints = [
         ("lot_uniq", "unique(lot_id)", "This serial number already has a state row."),
@@ -344,12 +376,14 @@ class ManagedSerialState(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         if not is_trusted(self.env):
-            raise UserError(_("Serial state rows are maintained by Odoo only."))
+            raise UserError(_(
+                "Serial state rows are maintained by Odoo only. Move the unit with a stock operation."))
         return super().create(vals_list)
 
     def write(self, vals):
         if not is_trusted(self.env):
-            raise UserError(_("Serial state rows are maintained by Odoo only."))
+            raise UserError(_(
+                "Serial state rows are maintained by Odoo only. Move the unit with a stock operation."))
         return super().write(vals)
 
     def _total(self, lot_id):
@@ -434,23 +468,30 @@ class ManagedSerialRetired(models.Model):
     _description = "Retired Managed Serial Name"
     _rec_name = "name"
 
-    product_id = fields.Many2one("product.product", required=True, readonly=True, ondelete="restrict", index=True)
-    name = fields.Char(required=True, readonly=True)
-    lot_id = fields.Many2one("stock.lot", readonly=True, ondelete="set null")
-    reason = fields.Char(readonly=True)
+    product_id = fields.Many2one(
+        "product.product", required=True, readonly=True, ondelete="restrict", index=True,
+        help="Product of the withdrawn name.")
+    name = fields.Char(
+        required=True, readonly=True,
+        help="Name taken away by a correction. It is never given out again.")
+    lot_id = fields.Many2one(
+        "stock.lot", readonly=True, ondelete="set null",
+        help="Serial number that carried this name before the correction.")
+    reason = fields.Char(readonly=True, help="Reason given for the correction.")
 
     _sql_constraints = [
-        ("name_uniq", "unique(product_id, name)", "This name is already retired."),
+        ("name_uniq", "unique(product_id, name)", "This name is already retired. Choose another number."),
     ]
 
     @api.model_create_multi
     def create(self, vals_list):
         if not is_trusted(self.env):
-            raise UserError(_("Retired names are recorded by Odoo only."))
+            raise UserError(_(
+                "Retired names are recorded by Odoo only. Use \"Correct Serial\" on the serial number."))
         return super().create(vals_list)
 
     def write(self, vals):
-        raise UserError(_("A retired name cannot be changed."))
+        raise UserError(_("A retired name cannot be changed: it stays withdrawn for good."))
 
     def unlink(self):
-        raise UserError(_("A retired name cannot be deleted."))
+        raise UserError(_("A retired name cannot be deleted: it stays withdrawn for good."))

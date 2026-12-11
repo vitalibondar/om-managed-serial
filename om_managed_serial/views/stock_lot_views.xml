@@ -7,10 +7,10 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="before">
                 <header>
-                    <button name="action_open_correct_serial" type="object" string="Correct Serial"
+                    <button name="action_open_correct_serial" type="object" string="Correct Serial" help="Rename this serial number when it is really wrong. The old and the new name go to the history; the old name is never used again."
                             groups="om_managed_serial.group_managed_serial_admin"
                             invisible="not om_product_managed"/>
-                    <button name="action_open_make_shared" type="object" string="Share between Companies"
+                    <button name="action_open_make_shared" type="object" string="Share between Companies" help="Remove the company from this serial number, so that all companies use this one record."
                             groups="om_managed_serial.group_managed_serial_admin"
                             invisible="not om_product_managed or not company_id"/>
                 </header>

@@ -18,7 +18,8 @@ class ProductProduct(models.Model):
         string="Serial Prefix", readonly=True, copy=False,
         help="Internal reference at the moment the product became managed. Reserved for this product for good.")
     managed_serial_last_number = fields.Integer(
-        string="Last Issued Number", compute="_compute_managed_serial_last_number")
+        string="Last Issued Number", compute="_compute_managed_serial_last_number",
+        help="Last number the counter gave out. The next serial number gets this number plus one.")
 
     def _compute_managed_serial_last_number(self):
         counters = self.env["om.managed.serial.counter"].sudo().search(
@@ -78,7 +79,7 @@ class ProductProduct(models.Model):
         Counter = self.env["om.managed.serial.counter"].sudo()
         product = self.sudo()
         if product.managed_serial:
-            raise UserError(_("Product %s is already managed.", product.display_name))
+            raise UserError(_("Product %s is already managed. Nothing to do.", product.display_name))
         if product.tracking != "serial":
             raise UserError(_(
                 "Product %s: set tracking to \"By Unique Serial Number\" first.",
@@ -102,11 +103,13 @@ class ProductProduct(models.Model):
                 product=product.display_name, prefix=counter.prefix))
         if Counter.search_count([("prefix", "=", code), ("product_id", "!=", product.id)]):
             raise UserError(_(
-                "Internal reference %s is reserved as the serial prefix of another product.", code))
+                "Internal reference %s is reserved as the serial prefix of another product. "
+                "Give this product another internal reference.", code))
         numbers, problems = Counter._scan_lots(product, code)
         if problems:
             raise UserError(_(
-                "Product %(product)s has serial numbers that must be fixed by a person first:\n%(names)s",
+                "Product %(product)s has serial numbers that a person must fix first:\n%(names)s\n"
+                "Rename them, then press \"Enable Managed Serial\" again.",
                 product=product.display_name, names="\n".join(problems)))
         found = max(numbers.values(), default=0)
         if counter:
@@ -133,7 +136,7 @@ class ProductProduct(models.Model):
             raise UserError(_("Write the reason for removing the product from management."))
         for product in self.sudo():
             if not product.managed_serial:
-                raise UserError(_("Product %s is not managed.", product.display_name))
+                raise UserError(_("Product %s is not managed. Nothing to remove.", product.display_name))
             trusted(product).write({"managed_serial": False})
             product.message_post(body=_(
                 "Removed from Managed Serial by %(user)s. Reason: %(reason)s. "
@@ -169,7 +172,9 @@ class ProductTemplate(models.Model):
     _inherit = "product.template"
 
     managed_serial = fields.Boolean(
-        string="Managed Serial", compute="_compute_managed_serial")
+        string="Managed Serial", compute="_compute_managed_serial",
+        help="Odoo issues serial numbers '<internal reference>-NNN' for this product "
+             "and accepts no other new number.")
 
     @api.depends("product_variant_ids.managed_serial")
     def _compute_managed_serial(self):

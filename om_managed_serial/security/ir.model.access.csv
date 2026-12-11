@@ -4,3 +4,4 @@ access_om_serial_request_admin,om.managed.serial.request admin,model_om_managed_
 access_om_serial_state_admin,om.managed.serial.state admin,model_om_managed_serial_state,group_managed_serial_admin,1,0,0,0
 access_om_serial_retired_admin,om.managed.serial.retired admin,model_om_managed_serial_retired,group_managed_serial_admin,1,0,0,0
 access_om_serial_reason_admin,om.managed.serial.reason admin,model_om_managed_serial_reason,group_managed_serial_admin,1,1,1,1
+access_om_serial_help_user,om.managed.serial.help user,model_om_managed_serial_help,stock.group_stock_user,1,1,1,0

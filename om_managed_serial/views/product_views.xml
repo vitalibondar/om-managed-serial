@@ -6,14 +6,14 @@
         <field name="inherit_id" ref="product.product_normal_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_enable_managed_serial" type="object" string="Enable Managed Serial"
+                <button name="action_enable_managed_serial" type="object" string="Enable Managed Serial" help="Odoo starts issuing serial numbers '&lt;internal reference&gt;-NNN' for this product. Existing numbers of this form are adopted, other numbers stay as they are."
                         groups="om_managed_serial.group_managed_serial_admin"
                         invisible="managed_serial or tracking != 'serial'"
                         confirm="Odoo will issue the serial numbers of this product itself and accept no other new number. Continue?"/>
-                <button name="action_open_reconcile_managed_serial" type="object" string="Reconcile Counter"
+                <button name="action_open_reconcile_managed_serial" type="object" string="Reconcile Counter" help="Re-read the existing numbers of this product, or raise the counter when labels were printed ahead."
                         groups="om_managed_serial.group_managed_serial_admin"
                         invisible="not managed_serial"/>
-                <button name="action_open_disable_managed_serial" type="object" string="Remove from Management"
+                <button name="action_open_disable_managed_serial" type="object" string="Remove from Management" help="Stop issuing numbers for this product. The prefix and the counter stay reserved; enabling again continues the numbering."
                         groups="om_managed_serial.group_managed_serial_admin"
                         invisible="not managed_serial"/>
             </xpath>
@@ -31,14 +31,14 @@
         <field name="inherit_id" ref="product.product_template_only_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_enable_managed_serial" type="object" string="Enable Managed Serial"
+                <button name="action_enable_managed_serial" type="object" string="Enable Managed Serial" help="Odoo starts issuing serial numbers '&lt;internal reference&gt;-NNN' for this product. Existing numbers of this form are adopted, other numbers stay as they are."
                         groups="om_managed_serial.group_managed_serial_admin"
                         invisible="managed_serial or tracking != 'serial' or product_variant_count != 1"
                         confirm="Odoo will issue the serial numbers of this product itself and accept no other new number. Continue?"/>
-                <button name="action_open_reconcile_managed_serial" type="object" string="Reconcile Counter"
+                <button name="action_open_reconcile_managed_serial" type="object" string="Reconcile Counter" help="Re-read the existing numbers of this product, or raise the counter when labels were printed ahead."
                         groups="om_managed_serial.group_managed_serial_admin"
                         invisible="not managed_serial or product_variant_count != 1"/>
-                <button name="action_open_disable_managed_serial" type="object" string="Remove from Management"
+                <button name="action_open_disable_managed_serial" type="object" string="Remove from Management" help="Stop issuing numbers for this product. The prefix and the counter stay reserved; enabling again continues the numbering."
                         groups="om_managed_serial.group_managed_serial_admin"
                         invisible="not managed_serial or product_variant_count != 1"/>
             </xpath>

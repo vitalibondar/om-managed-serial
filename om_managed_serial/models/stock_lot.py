@@ -18,8 +18,11 @@ class StockLot(models.Model):
         help="Service number of a serial issued by Odoo for a managed product.")
     om_request_id = fields.Many2one(
         "om.managed.serial.request", string="Issue Request", readonly=True,
-        copy=False, index="btree_not_null", ondelete="restrict")
-    om_product_managed = fields.Boolean(related="product_id.managed_serial", string="Managed Product")
+        copy=False, index="btree_not_null", ondelete="restrict",
+        help="Request that issued this number. Set by Odoo.")
+    om_product_managed = fields.Boolean(
+        related="product_id.managed_serial", string="Managed Product",
+        help="Odoo issues the serial numbers of this product itself.")
 
     def init(self):
         super().init()
@@ -45,7 +48,8 @@ class StockLot(models.Model):
             [pid for pid in product_ids if pid]).filtered("managed_serial")
         for vals in vals_list:
             if vals.get("om_number") or vals.get("om_request_id"):
-                raise UserError(_("The managed number of a serial is set by Odoo only."))
+                raise UserError(_(
+                    "The managed number of a serial is set by Odoo only. Leave this field out of the request."))
         if not managed:
             return super().create(vals_list)
 
@@ -93,7 +97,8 @@ class StockLot(models.Model):
     def write(self, vals):
         if not is_trusted(self.env):
             if "om_number" in vals or "om_request_id" in vals:
-                raise UserError(_("The managed number of a serial is set by Odoo only."))
+                raise UserError(_(
+                    "The managed number of a serial is set by Odoo only. Leave this field out of the request."))
             watched = [name for name in ("name", "product_id", "company_id") if name in vals]
             if watched:
                 for lot in self.sudo():
@@ -111,7 +116,8 @@ class StockLot(models.Model):
                     target = self.env["product.product"].sudo().browse(vals["product_id"])
                     if target.managed_serial and any(lot.product_id != target for lot in self.sudo()):
                         raise UserError(_(
-                            "Product %s is managed: an existing serial number cannot be moved to it.",
+                            "Product %s is managed: an existing serial number cannot be moved to it. "
+                            "Press \"Generate Serials/Lots\" in the operation to get a number for it.",
                             target.display_name))
         return super().write(vals)
 
@@ -120,7 +126,7 @@ class StockLot(models.Model):
             if lot.product_id.managed_serial:
                 raise UserError(_(
                     "Serial number %(name)s of %(product)s cannot be deleted: "
-                    "numbers of managed products stay for good.",
+                    "numbers of managed products stay for good. An unused number does no harm: leave it.",
                     name=lot.name, product=lot.product_id.display_name))
         return super().unlink()
 
@@ -174,20 +180,22 @@ class StockLot(models.Model):
         if not new_name or new_name != new_name.strip():
             raise UserError(_("Type the new serial number, without spaces at the ends."))
         if new_name == lot.name:
-            raise UserError(_("The new serial number is the same as the current one."))
+            raise UserError(_("The new serial number is the same as the current one. Type another number, or cancel."))
         prefix = product.managed_serial_prefix
         kind, number = parse_name(prefix, new_name)
         if kind == "bad":
             raise UserError(_(
-                "%(name)s is not a valid number for %(product)s. Valid numbers look like %(sample)s.",
+                "%(name)s is not a valid number for %(product)s. Valid numbers look like %(sample)s. "
+                "Type the number in this form.",
                 name=new_name, product=product.display_name, sample=format_name(prefix, 1)))
         Retired = self.env["om.managed.serial.retired"].sudo()
         if Retired.search_count([("product_id", "=", product.id), ("name", "=", new_name)]):
             raise UserError(_(
-                "Number %s was withdrawn by an earlier correction and cannot be used again.", new_name))
+                "Number %s was withdrawn by an earlier correction and cannot be used again. "
+                "Choose another number.", new_name))
         if self.sudo().search_count(
                 [("product_id", "=", product.id), ("name", "=", new_name), ("id", "!=", lot.id)]):
-            raise UserError(_("Serial number %s already exists for this product.", new_name))
+            raise UserError(_("Serial number %s already exists for this product. Choose another number.", new_name))
         self.env["om.managed.serial.counter"].flush_model()
         self.env.cr.execute(
             "SELECT id, last_number FROM om_managed_serial_counter WHERE product_id = %s FOR UPDATE",
@@ -195,7 +203,7 @@ class StockLot(models.Model):
         counter_id, last = self.env.cr.fetchone()
         if kind == "om":
             if number > LIMIT:
-                raise UserError(_("The counter cannot go above %s.", LIMIT))
+                raise UserError(_("The counter cannot go above %s. Enter a smaller number.", LIMIT))
             check_jump(self.env, product, last, number, confirm_jump)
         old_name = lot.name
         if lot.om_number:
@@ -227,12 +235,15 @@ class StockLot(models.Model):
         lot = self.sudo()
         product = lot.product_id
         if not product.managed_serial:
-            raise UserError(_("Product %s is not managed.", product.display_name))
+            raise UserError(_(
+                "Product %s is not managed: change the company of its serial number as usual.",
+                product.display_name))
         if not lot.company_id:
-            raise UserError(_("Serial number %s is already shared between companies.", lot.name))
+            raise UserError(_("Serial number %s is already shared between companies. Nothing to do.", lot.name))
         if product.company_id:
             raise UserError(_(
-                "Product %s belongs to one company, so its serial numbers do too.", product.display_name))
+                "Product %s belongs to one company, so its serial numbers do too and cannot be shared.",
+                product.display_name))
         open_lines = self.env["stock.move.line"].sudo().search_count(
             [("lot_id", "=", lot.id), ("state", "not in", ("done", "cancel"))])
         reserved = self.env["stock.quant"].sudo().search_count(
